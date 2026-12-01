@@ -9,6 +9,7 @@ import { Alert, Button, cn, EntryCount, Field, Input } from "@/components/ui";
 import { useLiveDivisions } from "@/components/use-live-divisions";
 import { compressImage } from "@/lib/compress-image";
 import { money } from "@/lib/format";
+import { payeesOf } from "@/lib/payee";
 import { isPaymentRef, PAYMENT_REF_ERROR, pastedPaymentRef, typedPaymentRef } from "@/lib/payment-ref";
 import { browserClient } from "@/lib/supabase/browser";
 import { isAcceptingEntries, type Division, type Tournament } from "@/lib/types";
@@ -233,7 +234,7 @@ export function RegistrationWizard({
                     {tournament.payment_instructions ||
                       "Scan the QR code with your e-wallet or banking app and pay the exact amount. Take a screenshot of the successful payment — you'll upload it next."}
                   </p>
-                  <PayeeDetails payee={{ name: tournament.payment_name, number: tournament.payment_number }} />
+                  <PayeeDetails payees={payeesOf(tournament)} />
                 </div>
               </div>
               <Field

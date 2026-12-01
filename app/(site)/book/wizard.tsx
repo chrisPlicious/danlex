@@ -9,6 +9,7 @@ import { Alert, Badge, Button, cn, Field, Input } from "@/components/ui";
 import { compressImage } from "@/lib/compress-image";
 import { bookableDays, daySlots, hourLabel, maxHoursFrom } from "@/lib/court";
 import { dayLabel, money } from "@/lib/format";
+import { payeesOf } from "@/lib/payee";
 import { isPaymentRef, PAYMENT_REF_ERROR, pastedPaymentRef, typedPaymentRef } from "@/lib/payment-ref";
 import { browserClient } from "@/lib/supabase/browser";
 import type { BusyInterval, CourtSettings, PlayType } from "@/lib/types";
@@ -481,7 +482,7 @@ export function BookingWizard({
                     {settings.payment_instructions ||
                       "Scan the QR code with your e-wallet or banking app and pay the exact amount. Take a screenshot of the successful payment and upload it below."}
                   </p>
-                  <PayeeDetails payee={{ name: settings.payment_name, number: settings.payment_number }} />
+                  <PayeeDetails payees={payeesOf(settings)} />
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">

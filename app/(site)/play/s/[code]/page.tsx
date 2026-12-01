@@ -7,6 +7,7 @@ import { Stripes } from "@/components/club";
 import { buttonClass, Skeleton } from "@/components/ui";
 import { bookingWhen, dateTime, money } from "@/lib/format";
 import { levelLabel, SIGNUP_CODE } from "@/lib/open-play";
+import { payeesOf } from "@/lib/payee";
 import { publicAssetUrl, QR_PLACEHOLDER } from "@/lib/queries";
 import { createServiceClient } from "@/lib/supabase/server";
 import type { CourtSettings, Session, SessionSignup } from "@/lib/types";
@@ -52,9 +53,20 @@ async function Status({
       .maybeSingle<Row>(),
     sb
       .from("court_settings")
-      .select("currency, payment_qr_path, payment_instructions, payment_name, payment_number")
+      .select(
+        "currency, payment_qr_path, payment_instructions, payment_name, payment_number, payment_name_2, payment_number_2",
+      )
       .maybeSingle<
-        Pick<CourtSettings, "currency" | "payment_qr_path" | "payment_instructions" | "payment_name" | "payment_number">
+        Pick<
+          CourtSettings,
+          | "currency"
+          | "payment_qr_path"
+          | "payment_instructions"
+          | "payment_name"
+          | "payment_number"
+          | "payment_name_2"
+          | "payment_number_2"
+        >
       >(),
   ]);
   if (!s) notFound();
@@ -96,7 +108,7 @@ async function Status({
             currency={currency}
             qrUrl={publicAssetUrl(settings?.payment_qr_path ?? null) ?? QR_PLACEHOLDER}
             instructions={settings?.payment_instructions ?? null}
-            payee={{ name: settings?.payment_name ?? null, number: settings?.payment_number ?? null }}
+            payees={payeesOf(settings)}
             offer={s.status === "offered"}
           />
         </div>

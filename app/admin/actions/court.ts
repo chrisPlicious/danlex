@@ -37,6 +37,14 @@ const blankToNull = z
 // court settings + payment QR
 // ---------------------------------------------------------------------------
 
+const payeeName = z.string().trim().max(60).optional().transform((v) => v || null);
+const payeeNumber = z
+  .string()
+  .optional()
+  .transform((v) => cleanMobile(v ?? ""))
+  .refine((v) => v === "" || MOBILE_11.test(v), "use an 11-digit mobile number, e.g. 09171234567")
+  .transform((v) => v || null);
+
 const SettingsInput = z
   .object({
     bookings_open: z.literal("on").optional(),
@@ -46,13 +54,10 @@ const SettingsInput = z
     days_ahead: z.coerce.number().int().min(1).max(90),
     currency: z.string().trim().toUpperCase().length(3),
     payment_instructions: blankToNull,
-    payment_name: z.string().trim().max(60).optional().transform((v) => v || null),
-    payment_number: z
-      .string()
-      .optional()
-      .transform((v) => cleanMobile(v ?? ""))
-      .refine((v) => v === "" || MOBILE_11.test(v), "use an 11-digit mobile number, e.g. 09171234567")
-      .transform((v) => v || null),
+    payment_name: payeeName,
+    payment_number: payeeNumber,
+    payment_name_2: payeeName,
+    payment_number_2: payeeNumber,
   })
   .refine((v) => v.close_hour > v.open_hour, { message: "closing time must be after opening time", path: ["close_hour"] });
 

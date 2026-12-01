@@ -108,18 +108,26 @@ function SettingsForm({ s }: { s: CourtSettings }) {
             <Textarea name="payment_instructions" defaultValue={s.payment_instructions ?? ""} />
           </Field>
         </div>
-        <Field label="GCash account name" hint="Shown beside the court QR (bookings and open play).">
-          <Input name="payment_name" defaultValue={s.payment_name ?? ""} maxLength={60} placeholder={PAYEE_PLACEHOLDER.name} />
-        </Field>
-        <Field label="GCash number" hint="11 digits. Blank shows a placeholder number.">
-          <Input
-            name="payment_number"
-            type="tel"
-            inputMode="numeric"
-            defaultValue={s.payment_number ?? ""}
-            placeholder={PAYEE_PLACEHOLDER.number}
-          />
-        </Field>
+        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-3">
+          <Field label="GCash account name" hint="Whoever the court QR pays (bookings and open play).">
+            <Input name="payment_name" defaultValue={s.payment_name ?? ""} maxLength={60} placeholder={PAYEE_PLACEHOLDER.name} />
+          </Field>
+          <Field label="GCash number" hint="11 digits. Blank shows a placeholder number.">
+            <Input
+              name="payment_number"
+              type="tel"
+              inputMode="numeric"
+              defaultValue={s.payment_number ?? ""}
+              placeholder={PAYEE_PLACEHOLDER.number}
+            />
+          </Field>
+          <Field label="Second GCash name" hint="Optional. Listed under the first as “send to either”.">
+            <Input name="payment_name_2" defaultValue={s.payment_name_2 ?? ""} maxLength={60} />
+          </Field>
+          <Field label="Second GCash number" hint="Optional. Leave blank to show one number only.">
+            <Input name="payment_number_2" type="tel" inputMode="numeric" defaultValue={s.payment_number_2 ?? ""} />
+          </Field>
+        </div>
         <div className="sm:col-span-2 lg:col-span-3">
           <SubmitButton>Save court settings</SubmitButton>
         </div>

@@ -18,6 +18,9 @@ export interface Tournament {
   /** GCash receiver shown beside the QR, for players who send to the number instead of scanning. */
   payment_name: string | null;
   payment_number: string | null;
+  /** Optional second receiver, number only (the QR pays the first). */
+  payment_name_2: string | null;
+  payment_number_2: string | null;
   status: TournamentStatus;
 }
 
@@ -123,6 +126,8 @@ export interface CourtSettings {
   payment_instructions: string | null;
   payment_name: string | null;
   payment_number: string | null;
+  payment_name_2: string | null;
+  payment_number_2: string | null;
 }
 
 /** A rental mode customers pick (Per Hour…). rate is per hour. Open play is a session, not a play type. */

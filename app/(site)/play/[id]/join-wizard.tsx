@@ -22,13 +22,13 @@ export function JoinWizard({
   currency,
   qrUrl,
   instructions,
-  payee,
+  payees,
 }: {
   initial: PublicSession;
   currency: string;
   qrUrl: string;
   instructions: string | null;
-  payee: Payee;
+  payees: Payee[];
 }) {
   const router = useRouter();
   const [session, setSession] = useState(initial);
@@ -122,7 +122,7 @@ export function JoinWizard({
               currency={currency}
               qrUrl={qrUrl}
               instructions={instructions}
-              payee={payee}
+              payees={payees}
               onStartOver={startOver}
             />
           ) : (

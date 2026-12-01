@@ -94,7 +94,7 @@ export function OfferPay({
   currency,
   qrUrl,
   instructions,
-  payee,
+  payees,
   offer,
 }: {
   signupId: string;
@@ -104,7 +104,7 @@ export function OfferPay({
   currency: string;
   qrUrl: string;
   instructions: string | null;
-  payee: Payee;
+  payees: Payee[];
   offer: boolean;
 }) {
   const [expiresAt] = useState(() => Date.now() + msLeft);
@@ -114,7 +114,7 @@ export function OfferPay({
       currency={currency}
       qrUrl={qrUrl}
       instructions={instructions}
-      payee={payee}
+      payees={payees}
       offer={offer}
     />
   );

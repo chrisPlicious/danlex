@@ -52,6 +52,13 @@ export async function signOut() {
 // tournament
 // ---------------------------------------------------------------------------
 
+const payeeName = z.string().trim().max(60).optional();
+const payeeNumber = z
+  .string()
+  .optional()
+  .transform((v) => cleanMobile(v ?? ""))
+  .refine((v) => v === "" || MOBILE_11.test(v), "use an 11-digit mobile number, e.g. 09171234567");
+
 const TournamentInput = z.object({
   id: z.uuid().optional(),
   name: z.string().trim().min(2).max(120),
@@ -65,12 +72,10 @@ const TournamentInput = z.object({
   description: z.string().trim().max(2000).optional(),
   currency: z.string().trim().toUpperCase().length(3),
   payment_instructions: z.string().trim().max(600).optional(),
-  payment_name: z.string().trim().max(60).optional(),
-  payment_number: z
-    .string()
-    .optional()
-    .transform((v) => cleanMobile(v ?? ""))
-    .refine((v) => v === "" || MOBILE_11.test(v), "use an 11-digit mobile number, e.g. 09171234567"),
+  payment_name: payeeName,
+  payment_number: payeeNumber,
+  payment_name_2: payeeName,
+  payment_number_2: payeeNumber,
   status: z.enum(["draft", "open", "closed", "in_progress", "completed"]),
 });
 
@@ -86,6 +91,8 @@ export async function saveTournament(_: ActionState, fd: FormData): Promise<Acti
     payment_instructions: v.payment_instructions || null,
     payment_name: v.payment_name || null,
     payment_number: v.payment_number || null,
+    payment_name_2: v.payment_name_2 || null,
+    payment_number_2: v.payment_number_2 || null,
   };
 
   const sb = await adminClient();

@@ -9,6 +9,21 @@ export interface Payee {
 /** Shown until the admin enters the real receiver. Deliberately fake (all zeros). */
 export const PAYEE_PLACEHOLDER = { name: "GCash account name", number: "09000000000" } as const;
 
+/** The payee columns on tournaments and court_settings. */
+export interface PayeeColumns {
+  payment_name: string | null;
+  payment_number: string | null;
+  payment_name_2?: string | null;
+  payment_number_2?: string | null;
+}
+
+/** The QR's receiver first (placeholder while blank), then the optional second number once it's set. */
+export function payeesOf(row: PayeeColumns | null | undefined): Payee[] {
+  const list: Payee[] = [{ name: row?.payment_name ?? null, number: row?.payment_number ?? null }];
+  if (row?.payment_number_2) list.push({ name: row.payment_name_2 ?? null, number: row.payment_number_2 });
+  return list;
+}
+
 export const MOBILE_11 = /^09\d{9}$/;
 
 /** "0917 123 4567" */

@@ -118,7 +118,7 @@ function TournamentForm({ tournament: t }: { tournament?: Tournament }) {
             <Textarea name="payment_instructions" defaultValue={t?.payment_instructions ?? ""} />
           </Field>
         </div>
-        <Field label="GCash account name" hint="Shown beside the QR so players can send to the number instead.">
+        <Field label="GCash account name" hint="Whoever the QR pays, so players can send to the number instead.">
           <Input name="payment_name" defaultValue={t?.payment_name ?? ""} maxLength={60} placeholder={PAYEE_PLACEHOLDER.name} />
         </Field>
         <Field label="GCash number" hint="11 digits. Blank shows a placeholder number.">
@@ -129,6 +129,12 @@ function TournamentForm({ tournament: t }: { tournament?: Tournament }) {
             defaultValue={t?.payment_number ?? ""}
             placeholder={PAYEE_PLACEHOLDER.number}
           />
+        </Field>
+        <Field label="Second GCash name" hint="Optional. Listed under the first as “send to either”.">
+          <Input name="payment_name_2" defaultValue={t?.payment_name_2 ?? ""} maxLength={60} />
+        </Field>
+        <Field label="Second GCash number" hint="Optional. Leave blank to show one number only.">
+          <Input name="payment_number_2" type="tel" inputMode="numeric" defaultValue={t?.payment_number_2 ?? ""} />
         </Field>
         <div className="md:col-span-2">
           <Field label="Description">

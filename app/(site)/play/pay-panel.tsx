@@ -27,7 +27,7 @@ export function PayPanel({
   currency,
   qrUrl,
   instructions,
-  payee,
+  payees,
   offer,
   onStartOver,
 }: {
@@ -35,7 +35,7 @@ export function PayPanel({
   currency: string;
   qrUrl: string;
   instructions: string | null;
-  payee: Payee;
+  payees: Payee[];
   /** A waitlist offer rather than a fresh hold: changes the copy only. */
   offer?: boolean;
   onStartOver?: () => void;
@@ -136,7 +136,7 @@ export function PayPanel({
             {instructions ||
               "Scan the QR code with your e-wallet or banking app and pay the exact amount. Take a screenshot of the successful payment and upload it below."}
           </p>
-          <PayeeDetails payee={payee} />
+          <PayeeDetails payees={payees} />
         </div>
       </div>
       <Field
